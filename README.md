@@ -18,4 +18,6 @@ Everything happens in `index.html`:
 - **Reorder:** move the sections up or down.
 - **Remove:** delete the section.
 
-To change the banner, replace `assets/banner.jpg`.
+To change the banner, add the new photo to `assets/` under a new file name and update the `<img>` in `index.html`. Reusing the old name makes browsers keep showing the old photo for a while.
+
+After editing `style.css`, raise the number in `style.css?v=2` in `index.html` for the same reason.
