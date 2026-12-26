@@ -41,11 +41,21 @@ a:hover { text-decoration-thickness: 2px; }
 
 /* Banner: lines up with the text column, so the photo is never enlarged past its own size. */
 .banner {
+  position: relative;
   max-width: var(--page);
   margin: 0 auto;
   padding: 1.5rem var(--gutter) 0.5rem;
 }
 .banner img { display: block; width: 100%; height: auto; }
+.notice {
+  position: absolute;
+  top: 2.5rem;
+  left: calc(var(--gutter) + 1rem);
+  margin: 0;
+  padding: 0.25rem 0.75rem;
+  background: #ffd84d;
+  font-weight: 600;
+}
 
 /* Tabs */
 .tabs {
@@ -95,6 +105,7 @@ p { margin: 0 0 1rem; }
 
 @media (max-width: 36rem) {
   .banner { padding: 0; }
+  .notice { top: 0.75rem; left: var(--gutter); padding: 0.1rem 0.5rem; font-size: 1rem; }
   .tabs { column-gap: 1.5rem; }
   .tabs a { padding: 0.55rem 0 0.35rem; }
   .timeline { grid-template-columns: 1fr; gap: 0 0; }
