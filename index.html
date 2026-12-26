@@ -3,10 +3,98 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title> Amir </title>
+    <title>Amir</title>
+    <meta name="description" content="Personal webpage of Amir: papers, CV, code, interests and links.">
+    <link rel="stylesheet" href="style.css">
+    <script src="tabs.js" defer></script>
   </head>
   <body>
-    <h1>Hi, I'm Amir </h1>
-    <p>Welcome to my personal webpage.</p>
+    <header class="banner">
+      <p class="site-name"><a href="#home">Amir</a></p>
+      <img src="assets/banner.jpg" width="1140" height="299" alt="Snow-covered Tochal mountain seen from Tehran under a clear blue sky">
+    </header>
+
+    <!-- The tab bar is filled in by tabs.js from the sections below. -->
+    <nav class="tabs" aria-label="Main"></nav>
+
+    <!--
+      HOW TABS WORK
+      Each <section> below is one tab.
+        id        the address of the tab, for example .../#papers
+        data-tab  the name shown in the tab bar
+      Add a tab:     copy a whole <section>...</section>, then change its id, data-tab and content.
+      Rename a tab:  change data-tab and the <h1>.
+      Reorder tabs:  move the sections up or down.
+      Remove a tab:  delete its section.
+    -->
+    <main>
+
+      <section id="home" data-tab="Home">
+        <h1>Hi, I'm Amir</h1>
+        <p class="lead">Welcome to my personal webpage.</p>
+        <p>A short introduction goes here: what I work on, where I am based, and how to reach me.</p>
+      </section>
+
+      <section id="papers" data-tab="Papers">
+        <h1>Papers</h1>
+        <!-- One <li> per paper. Copy it to add another. -->
+        <ul class="entries">
+          <li>
+            <h2>Paper title</h2>
+            <p>Author names. <cite>Journal or conference</cite>, year.</p>
+            <!-- <p><a href="https://doi.org/...">DOI</a> <a href="assets/paper.pdf">PDF</a></p> -->
+          </li>
+        </ul>
+      </section>
+
+      <section id="cv" data-tab="CV">
+        <h1>CV</h1>
+        <!-- To offer a download, put cv.pdf in the assets folder and uncomment the next line. -->
+        <!-- <p><a href="assets/cv.pdf">Download my CV (PDF)</a></p> -->
+        <h2>Experience</h2>
+        <dl class="timeline">
+          <dt>Years</dt>
+          <dd><strong>Position</strong><br>Organization, city</dd>
+        </dl>
+        <h2>Education</h2>
+        <dl class="timeline">
+          <dt>Years</dt>
+          <dd><strong>Degree, field</strong><br>University, city</dd>
+        </dl>
+      </section>
+
+      <section id="codes" data-tab="Codes/Apps">
+        <h1>Codes/Apps</h1>
+        <p>My public code is on <a href="https://github.com/bozorgmagham">GitHub</a>.</p>
+        <ul class="entries">
+          <li>
+            <h2>Project name</h2>
+            <p>One or two sentences on what it does and who it is for.</p>
+          </li>
+        </ul>
+      </section>
+
+      <section id="interests" data-tab="Interests">
+        <h1>Interests</h1>
+        <ul class="entries">
+          <li>
+            <h2>An interest</h2>
+            <p>A few words about it, or a photo.</p>
+          </li>
+        </ul>
+      </section>
+
+      <section id="links" data-tab="Misc links">
+        <h1>Misc links</h1>
+        <ul class="entries">
+          <li>
+            <h2>Link name</h2>
+            <p>Why it is worth a visit.</p>
+            <!-- To make the name clickable: <h2><a href="https://...">Link name</a></h2> -->
+          </li>
+        </ul>
+      </section>
+
+    </main>
   </body>
 </html>
