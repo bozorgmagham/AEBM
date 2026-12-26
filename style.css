@@ -1,0 +1,117 @@
+@font-face {
+  font-family: "Source Serif 4";
+  src: url("assets/fonts/source-serif-4.woff2") format("woff2");
+  font-weight: 200 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Source Sans 3";
+  src: url("assets/fonts/source-sans-3.woff2") format("woff2");
+  font-weight: 200 900;
+  font-display: swap;
+}
+
+/* Colors are taken from the banner photo. */
+:root {
+  color-scheme: light;
+  --sky: #48abf6;
+  --snow: #f7f9fc;
+  --ink: #17253d;
+  --slate: #4d5b74;
+  --ridge: #d3dbe7;
+  --link: #0b5cad;
+  --serif: "Source Serif 4", Georgia, serif;
+  --sans: "Source Sans 3", "Segoe UI", sans-serif;
+  --page: 60rem;
+  --gutter: clamp(1.25rem, 4vw, 2.5rem);
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--snow);
+  color: var(--ink);
+  font: 1.125rem/1.6 var(--sans);
+}
+
+a { color: var(--link); text-underline-offset: 0.15em; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 3px solid var(--link); outline-offset: 3px; }
+
+/* Banner: the header is the same blue as the photo's sky, so the two join up. */
+.banner { background: var(--sky); overflow: hidden; }
+.site-name {
+  max-width: var(--page);
+  margin: 0 auto;
+  padding: 1.25rem var(--gutter) 0.25rem;
+  font: 600 clamp(2rem, 5vw, 3rem)/1.1 var(--serif);
+}
+.site-name a { color: var(--ink); text-decoration: none; }
+.banner img {
+  display: block;
+  width: 100%;
+  height: clamp(10rem, 24vw, 21rem);
+  object-fit: cover;
+  object-position: 60% 0;
+  /* Fades the top edge of the photo into the header color. */
+  -webkit-mask-image: linear-gradient(transparent, #000 10%);
+  mask-image: linear-gradient(transparent, #000 10%);
+}
+
+/* Tabs */
+.tabs {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 2rem;
+  padding: 0 max(var(--gutter), calc((100% - var(--page)) / 2 + var(--gutter)));
+  background: #fff;
+  border-bottom: 1px solid var(--ridge);
+}
+.tabs a {
+  padding: 0.7rem 0 0.5rem;
+  border-bottom: 4px solid transparent;
+  color: var(--slate);
+  font-weight: 500;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.tabs a:hover { color: var(--ink); border-color: var(--ridge); }
+.tabs a[aria-current] { color: var(--ink); border-color: var(--sky); }
+
+/* Content */
+main {
+  max-width: var(--page);
+  margin: 0 auto;
+  padding: 2.5rem var(--gutter) 5rem;
+}
+section { scroll-margin-top: 100vh; }
+section > * { max-width: 42rem; }
+h1, h2 { font-family: var(--serif); line-height: 1.2; text-wrap: balance; }
+h1 { margin: 0 0 1.25rem; font-size: 2.125rem; font-weight: 600; }
+h2 { margin: 2.25rem 0 0.75rem; font-size: 1.375rem; font-weight: 600; }
+p { margin: 0 0 1rem; }
+.lead { font-size: 1.375rem; line-height: 1.45; }
+
+.entries { margin: 0; padding: 0; list-style: none; }
+.entries li { padding: 1.25rem 0; border-top: 1px solid var(--ridge); }
+.entries h2 { margin: 0 0 0.25rem; }
+.entries p { margin: 0; color: var(--slate); }
+
+.timeline { display: grid; grid-template-columns: 8rem 1fr; gap: 1rem 1.5rem; margin: 0; }
+.timeline dt { color: var(--slate); }
+.timeline dd { margin: 0; }
+
+@media (max-width: 36rem) {
+  .tabs { column-gap: 1.5rem; }
+  .tabs a { padding: 0.55rem 0 0.35rem; }
+  .timeline { grid-template-columns: 1fr; gap: 0 0; }
+  .timeline dd { margin-bottom: 1rem; }
+}
+
+@media print {
+  .banner, .tabs { display: none; }
+}
