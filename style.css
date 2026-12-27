@@ -99,7 +99,7 @@ p { margin: 0 0 1rem; }
 .entries h2 { margin: 0 0 0.25rem; }
 .entries p { margin: 0; color: var(--slate); }
 
-.timeline { display: grid; grid-template-columns: 8rem 1fr; gap: 1rem 1.5rem; margin: 0; }
+.timeline { display: grid; grid-template-columns: 11rem 1fr; gap: 1rem 1.5rem; margin: 0; }
 .timeline dt { color: var(--slate); }
 .timeline dd { margin: 0; }
 
