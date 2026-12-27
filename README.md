@@ -20,4 +20,4 @@ Everything happens in `index.html`:
 
 To change the banner, add the new photo to `assets/` under a new file name and update the `<img>` in `index.html`. Reusing the old name makes browsers keep showing the old photo for a while.
 
-After editing `style.css`, raise the number in `style.css?v=3` in `index.html` for the same reason.
+After editing `style.css`, raise the number in `style.css?v=4` in `index.html` for the same reason.
